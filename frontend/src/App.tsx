@@ -251,11 +251,13 @@ function JobCard({
   action,
   disabled,
   onAction,
+  fullClientAddress = false,
 }: {
   job: Job;
   action?: { label: string; kind: Action };
   disabled: boolean;
   onAction: (action: Action, id: number) => void;
+  fullClientAddress?: boolean;
 }) {
   const status = statusForJob(job);
 
@@ -304,8 +306,8 @@ function JobCard({
 
         <span>
           Client{" "}
-          <code title={job.client}>
-            {truncate(job.client)}
+          <code className="job-card__client-address" title={job.client}>
+            {fullClientAddress ? job.client : truncate(job.client)}
           </code>
         </span>
 
@@ -373,7 +375,6 @@ export default function App() {
     useState<boolean | null>(null);
 
   const [jobs, setJobs] = useState<Job[]>([]);
-  const [jobCount, setJobCount] = useState(0);
   const [jobsLoading, setJobsLoading] = useState(false);
 
   const [description, setDescription] = useState("");
@@ -381,13 +382,34 @@ export default function App() {
 
   const [busy, setBusy] = useState(false);
   const [connecting, setConnecting] = useState(false);
-  const [lastTx, setLastTx] = useState("");
 
   const [status, setStatus] = useState<Status>({
     tone: "info",
     message:
-      "Connect MetaMask once to use both workspaces.",
+      "Connect MetaMask to use your Worklane.",
   });
+
+  // Worklane: auto-dismiss notifications
+  useEffect(() => {
+    if (!status.message) return;
+
+    const duration =
+      status.tone === "pending"
+        ? 30000
+        : status.tone === "error"
+          ? 10000
+          : 5000;
+
+    const timer = window.setTimeout(() => {
+      setStatus((current) =>
+        current === status
+          ? { ...current, message: "" }
+          : current
+      );
+    }, duration);
+
+    return () => window.clearTimeout(timer);
+  }, [status]);
 
   const navigate = useCallback((target: Workspace) => {
     window.location.hash = target;
@@ -508,9 +530,7 @@ export default function App() {
           setStatus({
             tone: "success",
             message:
-              `MetaMask connected: ` +
-              `${truncate(nextAddress)}. ` +
-              `Both workspaces use this wallet.`,
+              "MetaMask connected",
           });
         }
       } catch (error: unknown) {
@@ -565,7 +585,7 @@ export default function App() {
 
       if (Number(network.chainId) !== CHAIN_ID) {
         throw new Error(
-          `Expected Hardhat chain ${CHAIN_ID}.`
+          `Wrong network detected. Expected Hardhat chain ${CHAIN_ID}.`
         );
       }
 
@@ -575,7 +595,7 @@ export default function App() {
 
       if (code === "0x") {
         throw new Error(
-          "Marketplace not deployed on this local node. Run the deploy script."
+          "Marketplace not deployed. Run the deploy script first."
         );
       }
 
@@ -591,7 +611,6 @@ export default function App() {
         await readContract.nextJobId()
       );
 
-      setJobCount(count);
 
       const ids = Array.from(
         {
@@ -645,13 +664,12 @@ export default function App() {
     } catch (error: unknown) {
       setNetworkOnline(false);
       setJobs([]);
-      setJobCount(0);
 
       setStatus({
         tone: "error",
         message: errorMessage(
           error,
-          "Could not reach the local blockchain."
+          "Could not reach the blockchain."
         ),
       });
     } finally {
@@ -684,7 +702,7 @@ export default function App() {
       setStatus({
         tone: "pending",
         message:
-          "Waiting for MetaMask connection approval…",
+          "Waiting for connection…",
       });
 
       await ethereum.request({
@@ -694,7 +712,7 @@ export default function App() {
       setStatus({
         tone: "pending",
         message:
-          "Checking the Hardhat Local network in MetaMask…",
+          "Checking the network…",
       });
 
       await ensureHardhatNetwork(ethereum);
@@ -719,8 +737,7 @@ export default function App() {
       setStatus({
         tone: "success",
         message:
-          `MetaMask connected: ${truncate(nextAddress)}. ` +
-          "Switch freely between Client and Freelancer.",
+          "MetaMask connected",
       });
     } catch (error: unknown) {
       setSigner(null);
@@ -777,7 +794,7 @@ export default function App() {
       setStatus({
         tone: "pending",
         message:
-          "Preparing transaction on Hardhat Local…",
+          "Preparing transaction…",
       });
 
       const ethereum = injectedWallet();
@@ -799,7 +816,7 @@ export default function App() {
         HARDHAT_CHAIN_HEX
       ) {
         throw new Error(
-          `Switch MetaMask to Hardhat Local (chain ${CHAIN_ID}) before sending a transaction.`
+          `Switch MetaMask to network Hardhat Local (chain ${CHAIN_ID}) before sending a transaction.`
         );
       }
 
@@ -828,7 +845,7 @@ export default function App() {
 
       if (deployedCode === "0x") {
         throw new Error(
-          "Marketplace contract is missing. Deploy it on localhost."
+          "Marketplace contract is missing."
         );
       }
 
@@ -881,13 +898,11 @@ export default function App() {
         }
       }
 
-      setLastTx(tx.hash);
 
       setStatus({
         tone: "pending",
         message:
-          `Transaction ${truncate(tx.hash, 12, 7)} sent. ` +
-          "Waiting for confirmation…",
+          "Transaction sent. Waiting for confirmation…",
       });
 
       const receipt = await tx.wait();
@@ -900,11 +915,11 @@ export default function App() {
 
       const messages: Record<Action, string> = {
         create:
-          "Project created. The net payment is secured in escrow.",
+          "Project created. The payment is secured in escrow.",
         apply:
-          "Application confirmed. This contract assigns the freelancer immediately.",
+          "Application confirmed. This project has been assigned to you.",
         complete:
-          "Project marked as completed. The client can now release payment.",
+          "Project marked as completed. The client can now release the payment.",
         release:
           "Payment released successfully to the freelancer.",
         cancel:
@@ -958,10 +973,6 @@ export default function App() {
       account !== ""
   );
 
-  const activeRoleCount =
-    workspace === "client"
-      ? myClientJobs.length
-      : myFreelancerJobs.length;
 
   const clientMode = workspace === "client";
 
@@ -1005,7 +1016,6 @@ export default function App() {
           >
             <Icon name="briefcase" size={18} />
             Client workspace
-            <span>01</span>
           </button>
 
           <button
@@ -1022,17 +1032,9 @@ export default function App() {
           >
             <Icon name="layers" size={18} />
             Freelancer workspace
-            <span>02</span>
           </button>
         </nav>
 
-        <div className="sidebar__role-info">
-          <Icon name="shield" size={19} />
-          <p>
-            One wallet, two ways to work.
-            Your role depends on each project.
-          </p>
-        </div>
 
         <div className="sidebar__bottom">
           <div className="sidebar__art">
@@ -1049,43 +1051,13 @@ export default function App() {
             </div>
           </div>
 
-          <div className="sidebar__environment">
-            <span className="sidebar__environment-dot" />
-            LOCAL DEVELOPMENT
-            <span>v1.3</span>
-          </div>
         </div>
       </aside>
 
       <main className="workspace" id="workroom">
         <header className="topbar">
-          <div className="breadcrumbs">
-            Worklane
-            <span>/</span>
-            <strong>
-              {clientMode
-                ? "Client workspace"
-                : "Freelancer workspace"}
-            </strong>
-          </div>
 
           <div className="topbar__actions">
-            <span
-              className={`network-pill ${
-                networkOnline === true
-                  ? "network-pill--online"
-                  : networkOnline === false
-                    ? "network-pill--offline"
-                    : ""
-              }`}
-            >
-              <span className="state-dot" />
-              {networkOnline === true
-                ? "Hardhat connected"
-                : networkOnline === false
-                  ? "Network offline"
-                  : "Connecting…"}
-            </span>
 
             {signer && (
               <span
@@ -1093,7 +1065,7 @@ export default function App() {
                 title={address}
               >
                 <Icon name="wallet" size={16} />
-                {truncate(address, 7, 5)}
+                <code className="topbar__wallet-address">{address}</code>
               </span>
             )}
 
@@ -1109,6 +1081,14 @@ export default function App() {
             </button>
           </div>
         </header>
+        {status.message.length > 0 && (
+            <div
+              className={`worklane-feedback worklane-feedback--${status.tone}`}
+              role={status.tone === "error" ? "alert" : "status"}
+            >
+              {status.message}
+            </div>
+          )}
 
         {!signer ? (
           <section
@@ -1155,13 +1135,6 @@ export default function App() {
                 transactions individually.
               </p>
 
-              <div
-                className={`welcome__feedback activity-message activity-message--${status.tone}`}
-                role="status"
-              >
-                <span className="activity-message__dot" />
-                <p>{status.message}</p>
-              </div>
 
               <a
                 className="welcome__help"
@@ -1203,133 +1176,7 @@ export default function App() {
           </section>
         ) : (
           <>
-            <section
-              className="hero"
-              aria-labelledby="hero-title"
-            >
-              <div className="hero__content">
-                <span className="eyebrow">
-                  <span className="eyebrow__dash" />
-                  {clientMode
-                    ? "BUILD SOMETHING GREAT"
-                    : "DO WHAT YOU DO BEST"}
-                </span>
 
-                <h1 id="hero-title">
-                  {clientMode ? (
-                    <>
-                      Your idea.
-                      <br />
-                      <em>Real results.</em>
-                    </>
-                  ) : (
-                    <>
-                      Your craft.
-                      <br />
-                      <em>Your next job.</em>
-                    </>
-                  )}
-                </h1>
-
-                <p>
-                  {clientMode
-                    ? "Post a project, lock the budget in escrow, and release payment when the work is complete."
-                    : "Discover open projects, take on work and get paid securely once your client approves the result."}
-                </p>
-
-                <button
-                  className="hero__link"
-                  type="button"
-                  onClick={() =>
-                    document
-                      .getElementById("projects")
-                      ?.scrollIntoView({
-                        behavior: "smooth",
-                      })
-                  }
-                >
-                  Explore your workspace
-                  <Icon name="arrow" size={17} />
-                </button>
-              </div>
-
-              <div
-                className="hero__graphic"
-                aria-hidden="true"
-              >
-                <div className="hero__graphic-orbit hero__graphic-orbit--one" />
-                <div className="hero__graphic-orbit hero__graphic-orbit--two" />
-                <span className="hero__graphic-star">
-                  ✳
-                </span>
-                <span className="hero__graphic-label">
-                  WORK
-                  <br />
-                  WITHOUT
-                  <br />
-                  WORRY.
-                </span>
-                <span className="hero__graphic-bottom">
-                  W / 002
-                </span>
-              </div>
-            </section>
-
-            <section
-              className="metrics"
-              aria-label="Workspace summary"
-            >
-              <div className="metric">
-                <div className="metric__heading">
-                  <span>YOUR ROLE</span>
-                  <Icon
-                    name={
-                      clientMode
-                        ? "briefcase"
-                        : "layers"
-                    }
-                    size={17}
-                  />
-                </div>
-                <strong className="metric__role">
-                  {clientMode
-                    ? "Client"
-                    : "Freelancer"}
-                </strong>
-                <small>
-                  Switch roles at any time
-                </small>
-              </div>
-
-              <div className="metric">
-                <div className="metric__heading">
-                  <span>YOUR PROJECTS</span>
-                  <Icon name="grid" size={17} />
-                </div>
-                <strong>{activeRoleCount}</strong>
-                <small>
-                  Among {jobCount} total jobs
-                  on the local chain
-                </small>
-              </div>
-
-              <div className="metric">
-                <div className="metric__heading">
-                  <span>WALLET BALANCE</span>
-                  <Icon name="wallet" size={17} />
-                </div>
-                <strong className="metric__balance">
-                  {balance
-                    ? `${Number(balance).toFixed(3)} ETH`
-                    : "—"}
-                </strong>
-                <small>
-                  {address
-                    ? truncate(address, 9, 6)
-                    : "Connect your wallet"}
-                </small>
-              </div>
-            </section>
 
             <div
               className="content-layout"
@@ -1344,28 +1191,13 @@ export default function App() {
                     >
                       <div className="panel__header">
                         <div>
-                          <span className="eyebrow eyebrow--muted">
-                            CLIENT WORKSPACE
-                          </span>
                           <h2 id="create-title">
                             Start a project.
                           </h2>
-                          <p>
-                            Set the brief and
-                            budget. Hardhat
-                            escrow handles
-                            the funds.
-                          </p>
                         </div>
-                        <span className="panel__index">
-                          01 / CREATE
-                        </span>
                       </div>
 
                       <div className="workflow-section workflow-section--first">
-                        <div className="workflow-section__number">
-                          01
-                        </div>
 
                         <div className="workflow-section__body">
                           <div className="form-grid">
@@ -1387,7 +1219,7 @@ export default function App() {
 
                             <div className="form-field">
                               <label htmlFor="job-budget">
-                                Budget (ETH)
+                                Budget
                               </label>
                               <div className="input-with-suffix">
                                 <input
@@ -1538,21 +1370,11 @@ export default function App() {
                     >
                       <div className="panel__header">
                         <div>
-                          <span className="eyebrow eyebrow--muted">
-                            FREELANCER WORKSPACE
-                          </span>
                           <h2 id="open-jobs-title">
                             Explore open jobs.
                           </h2>
-                          <p>
-                            Projects waiting
-                            for their first
-                            freelancer.
-                          </p>
+                          <p>Projects waiting to be taken on.</p>
                         </div>
-                        <span className="panel__index">
-                          {openJobs.length} OPEN
-                        </span>
                       </div>
 
                       <div className="job-list">
@@ -1566,9 +1388,10 @@ export default function App() {
                             <JobCard
                               key={job.id}
                               job={job}
+                              fullClientAddress
                               action={{
                                 label:
-                                  "Apply for job",
+                                  "Take this project",
                                 kind: "apply",
                               }}
                               disabled={
@@ -1659,17 +1482,6 @@ export default function App() {
                   </>
                 )}
 
-                <p className="list-disclaimer">
-                  Showing the latest{" "}
-                  {Math.min(
-                    jobCount,
-                    MAX_VISIBLE_JOBS
-                  )}{" "}
-                  jobs out of {jobCount} on
-                  this local deployment.
-                  The smart contract determines
-                  permissions for every transaction.
-                </p>
               </div>
 
               <div className="content-layout__secondary">
@@ -1725,7 +1537,7 @@ export default function App() {
                   <div className="wallet-card__address">
                     <span>Address</span>
                     <code title={address}>
-                      {truncate(address, 9, 7)}
+                      {address}
                     </code>
                   </div>
 
@@ -1748,56 +1560,7 @@ export default function App() {
                   </button>
                 </section>
 
-                <div className="security-note">
-                  <Icon
-                    name="shield"
-                    size={19}
-                  />
-                  <p>
-                    <strong>
-                      Local development only.
-                    </strong>{" "}
-                    Use only Hardhat test
-                    accounts on chain {CHAIN_ID}.
-                    Worklane never receives
-                    your private key; MetaMask
-                    signs each approved transaction.
-                  </p>
-                </div>
 
-                <section
-                  className="activity-card"
-                  aria-live="polite"
-                >
-                  <div className="activity-card__header">
-                    <span>ACTIVITY</span>
-                    <span className="activity-card__pulse" />
-                  </div>
-
-                  <h3>Latest update</h3>
-
-                  <div
-                    className={`activity-message activity-message--${status.tone}`}
-                  >
-                    <span className="activity-message__dot" />
-                    <p>{status.message}</p>
-                  </div>
-
-                  {lastTx && (
-                    <div className="activity-card__transaction">
-                      <span>
-                        LAST TRANSACTION
-                      </span>
-                      <code title={lastTx}>
-                        {truncate(
-                          lastTx,
-                          13,
-                          9
-                        )}
-                      </code>
-                    </div>
-                  )}
-                </section>
               </div>
             </div>
           </>
@@ -1807,19 +1570,6 @@ export default function App() {
           <span>
             © 2026 Worklane ·
             Freelancer Marketplace
-          </span>
-          <span>
-            LOCAL HARDHAT #{CHAIN_ID}
-            <span className="footer__divider">
-              /
-            </span>
-            <code>
-              {truncate(
-                MARKETPLACE_ADDRESS,
-                9,
-                7
-              )}
-            </code>
           </span>
         </footer>
       </main>

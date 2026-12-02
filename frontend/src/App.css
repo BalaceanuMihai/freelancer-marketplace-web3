@@ -1709,18 +1709,6 @@ button.hero__link {
   width: 310px;
   height: 310px;
 }
-.welcome__visual-header,
-.welcome__visual-roles {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  position: relative;
-  z-index: 1;
-}
 .welcome__visual-center {
   position: relative;
   z-index: 1;
@@ -1795,7 +1783,6 @@ button.hero__link {
 }
 
 /* Worklane: full public wallet address */
-
 .topbar__wallet {
   min-width: 0;
   max-width: 100%;
@@ -1877,7 +1864,6 @@ button.hero__link {
 }
 
 /* Worklane: green refresh button */
-
 .topbar__actions {
   margin-left: auto;
   justify-content: flex-end;
@@ -1902,8 +1888,6 @@ button.hero__link {
 }
 
 /* Worklane: sticky footer layout */
-
-/* Main workspace fills the available viewport height. */
 .workspace {
   display: flex;
   flex-direction: column;
@@ -1911,12 +1895,10 @@ button.hero__link {
   min-height: 100dvh;
 }
 
-/* Free space appears above the footer on short pages. */
 .workspace > .footer {
   margin-top: auto;
 }
 
-/* On mobile, account for the sidebar above the workspace. */
 @media (max-width: 720px) {
   .app-shell {
     display: flex;
@@ -1932,7 +1914,6 @@ button.hero__link {
 }
 
 /* Worklane: full client address in open jobs */
-
 .job-card__meta > span {
   min-width: 0;
 }
@@ -1949,8 +1930,6 @@ button.hero__link {
 }
 
 /* Worklane: footer spacing and scrollable open jobs */
-
-/* Keep a comfortable gap before the footer on long pages. */
 .workspace > .content-layout,
 .workspace > .welcome {
   margin-bottom: 36px;
@@ -1969,7 +1948,6 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
   scrollbar-color: #a5baa9 #f1f5ee;
 }
 
-/* Slightly smaller scroll area on mobile. */
 @media (max-width: 720px) {
   section[aria-labelledby="open-jobs-title"] > .job-list {
     max-height: min(60vh, 520px);
@@ -1978,9 +1956,7 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
 }
 
 /* Worklane: compact desktop dashboard */
-
 @media (min-width: 1200px) {
-  /* Main dashboard: two columns, with role-specific proportions. */
   .content-layout {
     display: grid;
     grid-template-rows: auto auto auto;
@@ -1989,27 +1965,23 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     align-items: start;
   }
 
-  /* Client: 42% form / 58% wallet and projects. */
   .content-layout:has(
     > .content-layout__primary > section[aria-labelledby="create-title"]
   ) {
     grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
   }
 
-  /* Freelancer: 58% open jobs / 42% wallet and assignments. */
   .content-layout:has(
     > .content-layout__primary > section[aria-labelledby="open-jobs-title"]
   ) {
     grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
   }
 
-  /* Keep the React structure, but arrange cards directly on the grid. */
   .content-layout__primary,
   .content-layout__secondary {
     display: contents;
   }
 
-  /* Left column: create form or open jobs. */
   .content-layout__primary > section[aria-labelledby="create-title"],
   .content-layout__primary > section[aria-labelledby="open-jobs-title"] {
     grid-column: 1;
@@ -2019,7 +1991,6 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     padding: 22px;
   }
 
-  /* Right column: wallet card. */
   .content-layout__secondary > .shared-wallet {
     grid-column: 2;
     grid-row: 1;
@@ -2029,7 +2000,6 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     align-self: start;
   }
 
-  /* The decorative identity block is redundant in compact mode. */
   .content-layout__secondary > .shared-wallet .wallet-card__identity {
     display: none;
   }
@@ -2061,7 +2031,6 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     margin-top: 9px;
   }
 
-  /* Right column: posted projects or freelancer assignments. */
   .content-layout__primary > section[aria-labelledby="my-client-projects"],
   .content-layout__primary > section[aria-labelledby="my-freelance-projects"] {
     grid-column: 2;
@@ -2071,7 +2040,6 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     align-self: start;
   }
 
-  /* Independent scrolling for the right-side project lists. */
   .content-layout__primary
     > section[aria-labelledby="my-client-projects"]
     > .job-list,
@@ -2088,7 +2056,6 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     margin-top: 14px;
   }
 
-  /* No unnecessary scrollbar when the list is empty. */
   .content-layout__primary
     > section[aria-labelledby="my-client-projects"]
     > .job-list:has(.empty-state),
@@ -2099,10 +2066,163 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     overflow: visible;
   }
 
-  /* Keep the open-jobs list compact and independently scrollable. */
   .content-layout__primary
     > section[aria-labelledby="open-jobs-title"]
     > .job-list {
     max-height: min(38vh, 320px);
   }
+}
+
+/* Worklane: balanced dashboard columns with naturally growing project lists.
+   The primary column contains the create form or open jobs. The secondary
+   column contains the wallet followed by the user's own projects. */
+.content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-items: start;
+  gap: 20px;
+}
+
+.content-layout:has(
+  > .dashboard-column--primary > section[aria-labelledby="open-jobs-title"]
+) {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+}
+
+.dashboard-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  align-self: start;
+}
+
+.dashboard-column > section {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.dashboard-column--secondary > .shared-wallet {
+  margin-bottom: 0;
+}
+
+/* Project lists use normal page flow instead of nested scroll areas. */
+.dashboard-column .job-list {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+  overscroll-behavior: auto;
+}
+
+section[aria-labelledby="open-jobs-title"] > .job-list {
+  max-height: none;
+  overflow: visible;
+  overflow-y: visible;
+  overflow-x: visible;
+  padding-right: 0;
+  scrollbar-width: auto;
+  overscroll-behavior: auto;
+  margin-top: 14px;
+}
+
+@media (max-width: 1030px) {
+  .content-layout,
+  .content-layout:has(
+    > .dashboard-column--primary > section[aria-labelledby="open-jobs-title"]
+  ) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dashboard-column {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .content-layout {
+    gap: 14px;
+  }
+
+  .dashboard-column {
+    gap: 14px;
+  }
+
+  .dashboard-column .job-list {
+    padding-right: 0;
+  }
+}
+
+/* Worklane UI polish: clean wallet and compact project headings. */
+.shared-wallet .wallet-card__identity {
+  display: none;
+}
+
+.job-card__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.job-card__heading h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #26382d;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.job-card__heading .job-card__status {
+  flex: none;
+  margin-top: 1px;
+}
+
+.job-card > .button--logout {
+  margin-top: 16px;
+}
+
+@media (max-width: 510px) {
+  .job-card__heading {
+    gap: 8px;
+  }
+
+  .job-card__heading h3 {
+    font-size: 14px;
+  }
+
+  .job-card__heading .job-card__status {
+    font-size: 9px;
+    padding: 5px 7px;
+  }
+}
+
+/* Worklane: encourage freelancers to take on open projects. */
+.button--take-project {
+  color: #315d3b;
+  background: #e6f1dc;
+  border-color: #c9dfbd;
+}
+
+.button--take-project:not(:disabled):hover {
+  color: #294f32;
+  background: #d7eacb;
+  border-color: #aecda3;
+}
+
+.button--take-project:focus-visible {
+  outline: 3px solid rgba(75, 132, 79, 0.22);
+  outline-offset: 2px;
+}
+
+/* Keep long public wallet addresses readable inside project cards. */
+.job-card__freelancer-address {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  white-space: normal;
 }

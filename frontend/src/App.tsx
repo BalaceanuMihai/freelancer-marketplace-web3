@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Contract, ethers } from "ethers";
 import "./App.css";
@@ -252,12 +251,18 @@ function JobCard({
   disabled,
   onAction,
   fullClientAddress = false,
+  showClientAddress = true,
+  showFreelancerAddress = true,
+  fullFreelancerAddress = false,
 }: {
   job: Job;
   action?: { label: string; kind: Action };
   disabled: boolean;
   onAction: (action: Action, id: number) => void;
   fullClientAddress?: boolean;
+  showClientAddress?: boolean;
+  showFreelancerAddress?: boolean;
+  fullFreelancerAddress?: boolean;
 }) {
   const status = statusForJob(job);
 
@@ -278,58 +283,70 @@ function JobCard({
 
   return (
     <article className="job-card">
-      <div className="job-card__top">
-        <span className="job-card__id">
-          PROJECT #{job.id}
-        </span>
+      <div className="job-card__heading">
+        <h3>{job.description}</h3>
 
-        <span
-          className={`job-card__status ${statusClass}`}
-        >
+        <span className={`job-card__status ${statusClass}`}>
           {status}
         </span>
       </div>
 
-      <h3>{job.description}</h3>
-
       <div className="job-card__meta">
         <span>
           <b>
-            {Number(job.priceEth).toLocaleString(
-              "en-US",
-              { maximumFractionDigits: 4 }
-            )}{" "}
+            {Number(job.priceEth).toLocaleString("en-US", {
+              maximumFractionDigits: 4,
+            })}{" "}
             ETH
           </b>{" "}
           {amountLabel}
         </span>
 
-        <span>
-          Client{" "}
-          <code className="job-card__client-address" title={job.client}>
-            {fullClientAddress ? job.client : truncate(job.client)}
-          </code>
-        </span>
-
-        {job.freelancer.toLowerCase() !== ZERO_ADDRESS && (
+        {showClientAddress && (
           <span>
-            Freelancer{" "}
-            <code title={job.freelancer}>
-              {truncate(job.freelancer)}
+            Client{" "}
+            <code
+              className="job-card__client-address"
+              title={job.client}
+            >
+              {fullClientAddress ? job.client : truncate(job.client)}
             </code>
           </span>
         )}
+
+        {showFreelancerAddress &&
+          job.freelancer.toLowerCase() !== ZERO_ADDRESS && (
+            <span>
+              Freelancer{" "}
+              <code
+                className="job-card__freelancer-address"
+                title={job.freelancer}
+              >
+                {fullFreelancerAddress
+                  ? job.freelancer
+                  : truncate(job.freelancer)}
+              </code>
+            </span>
+          )}
       </div>
 
       {action && (
         <button
           type="button"
-          className="button button--outline"
+          className={`button ${
+            action.kind === "cancel"
+              ? "button--logout"
+              : action.kind === "apply"
+                ? "button--take-project"
+                : "button--outline"
+          }`}
           onClick={() => onAction(action.kind, job.id)}
           disabled={disabled}
         >
           {action.label}
-          <Icon name="arrow" size={16} />
+          {action.kind !== "cancel" && (
+            <Icon name="arrow" size={16} />
+          )}
         </button>
       )}
     </article>
@@ -610,7 +627,6 @@ export default function App() {
       const count = Number(
         await readContract.nextJobId()
       );
-
 
       const ids = Array.from(
         {
@@ -898,7 +914,6 @@ export default function App() {
         }
       }
 
-
       setStatus({
         tone: "pending",
         message:
@@ -973,7 +988,6 @@ export default function App() {
       account !== ""
   );
 
-
   const clientMode = workspace === "client";
 
   return (
@@ -1035,7 +1049,6 @@ export default function App() {
           </button>
         </nav>
 
-
         <div className="sidebar__bottom">
           <div className="sidebar__art">
             <span>
@@ -1050,16 +1063,13 @@ export default function App() {
               onchain.
             </div>
           </div>
-
         </div>
       </aside>
 
       <main className="workspace" id="workroom">
-        <header className="topbar">
-
-          <div className="topbar__actions">
-
-            {signer && (
+        {signer && (
+          <header className="topbar">
+            <div className="topbar__actions">
               <span
                 className="topbar__wallet"
                 title={address}
@@ -1067,28 +1077,29 @@ export default function App() {
                 <Icon name="wallet" size={16} />
                 <code className="topbar__wallet-address">{address}</code>
               </span>
-            )}
 
-            <button
-              className="icon-button"
-              type="button"
-              onClick={() => void refresh()}
-              disabled={busy || jobsLoading}
-              title="Refresh jobs & balance"
-              aria-label="Refresh jobs and balance"
-            >
-              <Icon name="refresh" size={18} />
-            </button>
-          </div>
-        </header>
-        {status.message.length > 0 && (
-            <div
-              className={`worklane-feedback worklane-feedback--${status.tone}`}
-              role={status.tone === "error" ? "alert" : "status"}
-            >
-              {status.message}
+              <button
+                className="icon-button"
+                type="button"
+                onClick={() => void refresh()}
+                disabled={busy || jobsLoading}
+                title="Refresh jobs & balance"
+                aria-label="Refresh jobs and balance"
+              >
+                <Icon name="refresh" size={18} />
+              </button>
             </div>
-          )}
+          </header>
+        )}
+
+        {status.message.length > 0 && (
+          <div
+            className={`worklane-feedback worklane-feedback--${status.tone}`}
+            role={status.tone === "error" ? "alert" : "status"}
+          >
+            {status.message}
+          </div>
+        )}
 
         {!signer ? (
           <section
@@ -1096,11 +1107,6 @@ export default function App() {
             aria-labelledby="welcome-title"
           >
             <div className="welcome__content">
-              <span className="eyebrow eyebrow--muted">
-                <span className="eyebrow__dash" />
-                ONE WALLET. BOTH WORKSPACES.
-              </span>
-
               <h1 id="welcome-title">
                 Your work.
                 <br />
@@ -1135,7 +1141,6 @@ export default function App() {
                 transactions individually.
               </p>
 
-
               <a
                 className="welcome__help"
                 href="https://metamask.io/download/"
@@ -1152,11 +1157,6 @@ export default function App() {
               className="welcome__visual"
               aria-hidden="true"
             >
-              <div className="welcome__visual-header">
-                <span>WORKLANE</span>
-                <span>W / 003</span>
-              </div>
-
               <div className="welcome__visual-center">
                 <span className="welcome__visual-emblem">
                   ✳
@@ -1168,310 +1168,143 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="welcome__visual-roles">
-                <span>01 / CLIENT</span>
-                <span>02 / FREELANCER</span>
-              </div>
             </div>
           </section>
         ) : (
           <>
-
-
             <div
               className="content-layout"
               id="projects"
             >
-              <div className="content-layout__primary">
+              <div className="dashboard-column dashboard-column--primary">
                 {clientMode ? (
-                  <>
-                    <section
-                      className="panel workflow-panel"
-                      aria-labelledby="create-title"
-                    >
-                      <div className="panel__header">
-                        <div>
-                          <h2 id="create-title">
-                            Start a project.
-                          </h2>
-                          <p>Describe the work and set your budget.</p>
-                        </div>
+                  <section
+                    className="panel workflow-panel"
+                    aria-labelledby="create-title"
+                  >
+                    <div className="panel__header">
+                      <div>
+                        <h2 id="create-title">
+                          Start a project.
+                        </h2>
+                        <p>Describe the work and set your budget.</p>
                       </div>
+                    </div>
 
-                      <div className="workflow-section workflow-section--first">
-
-                        <div className="workflow-section__body">
-                          <div className="form-grid">
-                            <div className="form-field form-field--wide">
-                              <label htmlFor="job-description">
-                                Project description
-                              </label>
-                              <input
-                                id="job-description"
-                                value={description}
-                                onChange={(event) =>
-                                  setDescription(
-                                    event.target.value
-                                  )
-                                }
-                                placeholder="e.g. Write product copy for an online store"
-                              />
-                            </div>
-
-                            <div className="form-field">
-                              <label htmlFor="job-budget">
-                                Budget
-                              </label>
-                              <div className="input-with-suffix">
-                                <input
-                                  id="job-budget"
-                                  inputMode="decimal"
-                                  value={budget}
-                                  onChange={(event) =>
-                                    setBudget(
-                                      event.target.value
-                                    )
-                                  }
-                                  placeholder="0.05"
-                                />
-                                <span>ETH</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="escrow-note">
-                            <Icon
-                              name="shield"
-                              size={18}
+                    <div className="workflow-section workflow-section--first">
+                      <div className="workflow-section__body">
+                        <div className="form-grid">
+                          <div className="form-field form-field--wide">
+                            <label htmlFor="job-description">
+                              Project description
+                            </label>
+                            <input
+                              id="job-description"
+                              value={description}
+                              onChange={(event) =>
+                                setDescription(event.target.value)
+                              }
+                              placeholder="e.g. Write product copy for an online store"
                             />
-                            <span>
-                              The marketplace
-                              charges a 2% fee
-                              on creation; the
-                              rest goes into
-                              escrow. If an
-                              unassigned job
-                              is cancelled,
-                              only the escrowed
-                              amount is refunded.
-                            </span>
                           </div>
 
-                          <button
-                            className="button button--primary"
-                            type="button"
-                            onClick={() =>
-                              void execute("create")
-                            }
+                          <div className="form-field">
+                            <label htmlFor="job-budget">
+                              Budget
+                            </label>
+                            <div className="input-with-suffix">
+                              <input
+                                id="job-budget"
+                                inputMode="decimal"
+                                value={budget}
+                                onChange={(event) =>
+                                  setBudget(event.target.value)
+                                }
+                                placeholder="0.05"
+                              />
+                              <span>ETH</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="escrow-note">
+                          <Icon name="shield" size={18} />
+                          <span>
+                            The marketplace
+                            charges a 2% fee
+                            on creation; the
+                            rest goes into
+                            escrow. If an
+                            unassigned job
+                            is cancelled,
+                            only the escrowed
+                            amount is refunded.
+                          </span>
+                        </div>
+
+                        <button
+                          className="button button--primary"
+                          type="button"
+                          onClick={() => void execute("create")}
+                          disabled={
+                            busy ||
+                            !signer ||
+                            !networkOnline
+                          }
+                        >
+                          Create & fund project
+                          <Icon name="arrow" size={17} />
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+                ) : (
+                  <section
+                    className="panel job-list-panel"
+                    aria-labelledby="open-jobs-title"
+                  >
+                    <div className="panel__header">
+                      <div>
+                        <h2 id="open-jobs-title">
+                          Explore open jobs.
+                        </h2>
+                        <p>Projects waiting to be taken on.</p>
+                      </div>
+                    </div>
+
+                    <div className="job-list">
+                      {openJobs.length === 0 ? (
+                        <EmptyState
+                          title="No open projects"
+                          detail="When someone posts a new project, it'll appear here."
+                        />
+                      ) : (
+                        openJobs.map((job) => (
+                          <JobCard
+                            key={job.id}
+                            job={job}
+                            fullClientAddress
+                            action={{
+                              label: "Take this project",
+                              kind: "apply",
+                            }}
                             disabled={
                               busy ||
                               !signer ||
                               !networkOnline
                             }
-                          >
-                            Create & fund project
-                            <Icon
-                              name="arrow"
-                              size={17}
-                            />
-                          </button>
-                        </div>
-                      </div>
-                    </section>
-
-                    <section
-                      className="panel job-list-panel"
-                      aria-labelledby="my-client-projects"
-                    >
-                      <div className="panel__header">
-                        <div>
-                          <h2 id="my-client-projects">
-                            Your client projects
-                          </h2>
-                          <p>
-                            Projects you've posted.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="job-list">
-                        {myClientJobs.length === 0 ? (
-                          <EmptyState
-                            title="Nothing posted yet"
-                            detail="Create your first project."
-                          />
-                        ) : (
-                          myClientJobs.map((job) => {
-                            let action:
-                              | {
-                                  label: string;
-                                  kind: Action;
-                                }
-                              | undefined;
-
-                            if (
-                              !job.cancelled &&
-                              !job.paid
-                            ) {
-                              if (job.completed) {
-                                action = {
-                                  label:
-                                    "Release payment",
-                                  kind: "release",
-                                };
-                              } else if (
-                                job.freelancer.toLowerCase() ===
-                                ZERO_ADDRESS
-                              ) {
-                                action = {
-                                  label:
-                                    "Cancel & refund",
-                                  kind: "cancel",
-                                };
-                              }
+                            onAction={(selectedAction, id) =>
+                              void execute(selectedAction, id)
                             }
-
-                            return (
-                              <JobCard
-                                key={job.id}
-                                job={job}
-                                action={action}
-                                disabled={
-                                  busy ||
-                                  !networkOnline
-                                }
-                                onAction={(
-                                  selectedAction,
-                                  id
-                                ) =>
-                                  void execute(
-                                    selectedAction,
-                                    id
-                                  )
-                                }
-                              />
-                            );
-                          })
-                        )}
-                      </div>
-                    </section>
-                  </>
-                ) : (
-                  <>
-                    <section
-                      className="panel job-list-panel"
-                      aria-labelledby="open-jobs-title"
-                    >
-                      <div className="panel__header">
-                        <div>
-                          <h2 id="open-jobs-title">
-                            Explore open jobs.
-                          </h2>
-                          <p>Projects waiting to be taken on.</p>
-                        </div>
-                      </div>
-
-                      <div className="job-list">
-                        {openJobs.length === 0 ? (
-                          <EmptyState
-                            title="No open projects"
-                            detail="When someone posts a new project, it'll appear here."
                           />
-                        ) : (
-                          openJobs.map((job) => (
-                            <JobCard
-                              key={job.id}
-                              job={job}
-                              fullClientAddress
-                              action={{
-                                label:
-                                  "Take this project",
-                                kind: "apply",
-                              }}
-                              disabled={
-                                busy ||
-                                !signer ||
-                                !networkOnline
-                              }
-                              onAction={(
-                                selectedAction,
-                                id
-                              ) =>
-                                void execute(
-                                  selectedAction,
-                                  id
-                                )
-                              }
-                            />
-                          ))
-                        )}
-                      </div>
-                    </section>
-
-                    <section
-                      className="panel job-list-panel"
-                      aria-labelledby="my-freelance-projects"
-                    >
-                      <div className="panel__header">
-                        <div>
-                          <h2 id="my-freelance-projects">
-                            Your freelancer work
-                          </h2>
-                          <p>
-                            Projects you've taken on.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="job-list">
-                        {myFreelancerJobs.length === 0 ? (
-                          <EmptyState
-                            title="No assignments yet"
-                            detail="Take on an open job to get started."
-                          />
-                        ) : (
-                          myFreelancerJobs.map(
-                            (job) => (
-                              <JobCard
-                                key={job.id}
-                                job={job}
-                                action={
-                                  !job.cancelled &&
-                                  !job.completed &&
-                                  !job.paid
-                                    ? {
-                                        label:
-                                          "Mark completed",
-                                        kind:
-                                          "complete",
-                                      }
-                                    : undefined
-                                }
-                                disabled={
-                                  busy ||
-                                  !networkOnline
-                                }
-                                onAction={(
-                                  selectedAction,
-                                  id
-                                ) =>
-                                  void execute(
-                                    selectedAction,
-                                    id
-                                  )
-                                }
-                              />
-                            )
-                          )
-                        )}
-                      </div>
-                    </section>
-                  </>
+                        ))
+                      )}
+                    </div>
+                  </section>
                 )}
-
               </div>
 
-              <div className="content-layout__secondary">
+              <div className="dashboard-column dashboard-column--secondary">
                 <section
                   className="wallet-card shared-wallet"
                   aria-label="Shared wallet"
@@ -1484,19 +1317,6 @@ export default function App() {
                       <span className="state-dot" />
                       Connected
                     </span>
-                  </div>
-
-                  <div className="wallet-card__identity">
-                    <span className="wallet-card__avatar">
-                      W
-                    </span>
-                    <div>
-                      <h3>Wallet ready</h3>
-                      <p>
-                        Use this address
-                        in either workspace
-                      </p>
-                    </div>
                   </div>
 
                   <div className="wallet-card__balance">
@@ -1528,15 +1348,120 @@ export default function App() {
                     disabled={busy}
                     aria-label="Disconnect from Worklane"
                   >
-                    <Icon
-                      name="logout"
-                      size={15}
-                    />
+                    <Icon name="logout" size={15} />
                     Disconnect from Worklane
                   </button>
                 </section>
 
+                {clientMode ? (
+                  <section
+                    className="panel job-list-panel"
+                    aria-labelledby="my-client-projects"
+                  >
+                    <div className="panel__header">
+                      <div>
+                        <h2 id="my-client-projects">
+                          Your client projects
+                        </h2>
+                        <p>Projects you've posted.</p>
+                      </div>
+                    </div>
 
+                    <div className="job-list">
+                      {myClientJobs.length === 0 ? (
+                        <EmptyState
+                          title="Nothing posted yet"
+                          detail="Create your first project."
+                        />
+                      ) : (
+                        myClientJobs.map((job) => {
+                          let action:
+                            | {
+                                label: string;
+                                kind: Action;
+                              }
+                            | undefined;
+
+                          if (!job.cancelled && !job.paid) {
+                            if (job.completed) {
+                              action = {
+                                label: "Release payment",
+                                kind: "release",
+                              };
+                            } else if (
+                              job.freelancer.toLowerCase() === ZERO_ADDRESS
+                            ) {
+                              action = {
+                                label: "Cancel & refund",
+                                kind: "cancel",
+                              };
+                            }
+                          }
+
+                          return (
+                            <JobCard
+                              key={job.id}
+                              job={job}
+                              action={action}
+                              showClientAddress={false}
+                              fullFreelancerAddress
+                              disabled={busy || !networkOnline}
+                              onAction={(selectedAction, id) =>
+                                void execute(selectedAction, id)
+                              }
+                            />
+                          );
+                        })
+                      )}
+                    </div>
+                  </section>
+                ) : (
+                  <section
+                    className="panel job-list-panel"
+                    aria-labelledby="my-freelance-projects"
+                  >
+                    <div className="panel__header">
+                      <div>
+                        <h2 id="my-freelance-projects">
+                          Your freelancer work
+                        </h2>
+                        <p>Projects you've taken on.</p>
+                      </div>
+                    </div>
+
+                    <div className="job-list">
+                      {myFreelancerJobs.length === 0 ? (
+                        <EmptyState
+                          title="No assignments yet"
+                          detail="Take on an open job to get started."
+                        />
+                      ) : (
+                        myFreelancerJobs.map((job) => (
+                          <JobCard
+                            key={job.id}
+                            job={job}
+                            fullClientAddress
+                            showFreelancerAddress={false}
+                            action={
+                              !job.cancelled &&
+                              !job.completed &&
+                              !job.paid
+                                ? {
+                                    label: "Mark completed",
+                                    kind: "complete",
+                                  }
+                                : undefined
+                            }
+                            disabled={busy || !networkOnline}
+                            onAction={(selectedAction, id) =>
+                              void execute(selectedAction, id)
+                            }
+                          />
+                        ))
+                      )}
+                    </div>
+                  </section>
+                )}
               </div>
             </div>
           </>

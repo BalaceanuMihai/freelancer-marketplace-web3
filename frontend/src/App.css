@@ -1,7 +1,7 @@
 /* Worklane — editorial, bright, and intentionally unlike the old dark demo. */
 .app-shell {
   display: grid;
-  grid-template-columns: 242px minmax(0,1fr);
+  grid-template-columns: 242px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -75,7 +75,9 @@
   font-size: 13px;
   font-weight: 620;
   padding: 0 12px;
-  transition: background .18s, color .18s;
+  transition:
+    background 0.18s,
+    color 0.18s;
 }
 
 .nav-link:hover {
@@ -112,9 +114,9 @@
 }
 
 .sidebar__art > span {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 115px;
-  line-height: .75;
+  line-height: 0.75;
   font-weight: 700;
   letter-spacing: -15px;
   transform: rotate(-13deg);
@@ -126,7 +128,7 @@
 }
 
 .sidebar__art div {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;
   font-style: italic;
   line-height: 1.18;
@@ -248,7 +250,7 @@
   background: #e8eddf;
   margin: 29px 0 20px;
   display: grid;
-  grid-template-columns: 1.22fr .78fr;
+  grid-template-columns: 1.22fr 0.78fr;
   overflow: hidden;
   position: relative;
 }
@@ -282,7 +284,10 @@
 
 .hero h1 {
   margin: 18px 0 14px;
-  font: 500 clamp(39px, 4.7vw, 66px)/.99 Georgia, 'Times New Roman', serif;
+  font:
+    500 clamp(39px, 4.7vw, 66px)/0.99 Georgia,
+    "Times New Roman",
+    serif;
   letter-spacing: -2.9px;
   color: #1f312c;
 }
@@ -326,7 +331,7 @@
 }
 
 .hero__graphic::after {
-  content: '';
+  content: "";
   position: absolute;
   border: 30px solid #bdd0aa;
   border-radius: 50%;
@@ -334,18 +339,18 @@
   width: 260px;
   left: 15%;
   top: 36px;
-  opacity: .6;
+  opacity: 0.6;
 }
 
 .hero__graphic-orbit {
   position: absolute;
-  border: 1px solid rgba(59,91,64,.42);
+  border: 1px solid rgba(59, 91, 64, 0.42);
   border-radius: 50%;
   width: 330px;
   height: 330px;
   left: 10%;
   top: 10px;
-  transform: rotate(-12deg) scaleX(.75);
+  transform: rotate(-12deg) scaleX(0.75);
 }
 
 .hero__graphic-orbit--two {
@@ -391,7 +396,7 @@
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 24px;
   margin-bottom: 33px;
@@ -447,12 +452,13 @@
 
 .content-layout {
   display: grid;
-  grid-template-columns: minmax(0,1.55fr) minmax(295px,1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(295px, 1fr);
   gap: 22px;
   align-items: start;
 }
 
-.content-layout__primary,.content-layout__secondary {
+.content-layout__primary,
+.content-layout__secondary {
   min-width: 0;
 }
 
@@ -472,8 +478,12 @@
   gap: 20px;
 }
 
-.panel__header h2 {
-  font: 500 36px/1.1 Georgia, 'Times New Roman', serif;
+.panel__header h2,
+.wallet-card__title {
+  font:
+    500 36px/1.1 Georgia,
+    "Times New Roman",
+    serif;
   letter-spacing: -1.2px;
   margin: 9px 0 6px;
 }
@@ -513,7 +523,7 @@
 }
 
 .stepper__step:not(:last-child)::after {
-  content: '';
+  content: "";
   height: 1px;
   background: #e1e7df;
   flex: 1;
@@ -555,8 +565,8 @@
 
 .workflow-section--first {
   border-top: 1px solid #edf0ea;
-  margin-top: 27px;
-  padding-top: 29px;
+  margin-top: 18px;
+  padding-top: 18px;
 }
 
 .workflow-section__number {
@@ -584,12 +594,13 @@
   gap: 10px;
 }
 
-.workflow-section h3,.action-row h3 {
+.workflow-section h3,
+.action-row h3 {
   margin: 0;
   color: #23342c;
   font-size: 15px;
   font-weight: 770;
-  letter-spacing: -.25px;
+  letter-spacing: -0.25px;
 }
 
 .role-tag {
@@ -602,7 +613,8 @@
   border-radius: 5px;
 }
 
-.workflow-section__body>p,.action-row p {
+.workflow-section__body > p,
+.action-row p {
   font-size: 11px;
   color: #8c9b90;
   line-height: 1.65;
@@ -611,7 +623,7 @@
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1.35fr .65fr;
+  grid-template-columns: 1.35fr 0.65fr;
   gap: 10px;
   margin-top: 23px;
 }
@@ -620,7 +632,8 @@
   min-width: 0;
 }
 
-.form-field label,.field-label {
+.form-field label,
+.field-label {
   display: block;
   font-size: 10px;
   font-weight: 740;
@@ -628,7 +641,9 @@
   margin-bottom: 8px;
 }
 
-.form-field input,.password-field input,.job-selector__control input {
+.form-field input,
+.password-field input,
+.job-selector__control input {
   height: 44px;
   border: 1px solid #e3e9e0;
   border-radius: 9px;
@@ -639,12 +654,16 @@
   color: #26372d;
   font-size: 12px;
   outline: none;
-  transition: border-color .2s, box-shadow .2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
-.form-field input:focus,.password-field input:focus,.job-selector__control input:focus {
+.form-field input:focus,
+.password-field input:focus,
+.job-selector__control input:focus {
   border-color: #84ab83;
-  box-shadow: 0 0 0 3px rgba(123,172,125,.15);
+  box-shadow: 0 0 0 3px rgba(123, 172, 125, 0.15);
 }
 
 .input-with-suffix {
@@ -687,7 +706,10 @@
   border: 1px solid transparent;
   font-size: 11px;
   font-weight: 760;
-  transition: background .18s, border-color .18s, transform .18s;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
   min-height: 42px;
   padding: 0 16px;
 }
@@ -697,7 +719,7 @@
 }
 
 .button:disabled {
-  opacity: .48;
+  opacity: 0.48;
 }
 
 .button--primary {
@@ -728,6 +750,32 @@
 .button--outline:not(:disabled):hover {
   border-color: #8dac8b;
   background: #f1f7ed;
+}
+
+.button--logout {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 17px;
+  gap: 9px;
+  color: #a4473e;
+  background: #fff3f0;
+  border-color: #efcfc8;
+  cursor: pointer;
+}
+
+.button--logout:not(:disabled):hover {
+  color: #913b34;
+  background: #fbe4df;
+  border-color: #e6b8ae;
+}
+
+.button--logout:focus-visible {
+  outline: 3px solid rgba(164, 71, 62, 0.2);
+  outline-offset: 2px;
+}
+
+.button--logout:disabled {
+  cursor: not-allowed;
 }
 
 .job-selector {
@@ -775,7 +823,7 @@
   width: 100%;
   font-weight: 730;
   font-size: 13px;
-  box-shadow: none!important;
+  box-shadow: none !important;
 }
 
 .action-row {
@@ -815,28 +863,6 @@
 
 .action-row p {
   font-size: 10px;
-}
-
-.section-intro {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin: 2px 0 15px;
-  gap: 8px;
-}
-
-.section-intro h2 {
-  font: 500 28px/1.1 Georgia,'Times New Roman',serif;
-  letter-spacing: -.8px;
-  margin: 8px 0 0;
-}
-
-.section-intro>span {
-  color: #91a098;
-  font-size: 9px;
-  font-weight: 760;
-  letter-spacing: 1px;
-  padding-bottom: 5px;
 }
 
 .wallet-card {
@@ -889,7 +915,9 @@
   color: #446145;
   background: #e1edda;
   border-radius: 13px;
-  font: 700 23px Georgia,serif;
+  font:
+    700 23px Georgia,
+    serif;
 }
 
 .wallet-card--freelancer .wallet-card__avatar {
@@ -944,7 +972,8 @@
   padding-top: 13px;
 }
 
-.wallet-card__balance>span,.wallet-card__address>span {
+.wallet-card__balance > span,
+.wallet-card__address > span {
   font-size: 10px;
   color: #91a197;
 }
@@ -953,7 +982,7 @@
   font-size: 25px;
   font-weight: 780;
   color: #273b2e;
-  letter-spacing: -.9px;
+  letter-spacing: -0.9px;
   margin: 5px 0 9px;
 }
 
@@ -975,23 +1004,6 @@
 .wallet-card__address code {
   font-size: 11px;
   color: #3a6b4c;
-}
-
-.text-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #8c998b;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  font-size: 10px;
-  font-weight: 720;
-  margin-top: 17px;
-}
-
-.text-button:hover {
-  color: #bd6650;
 }
 
 .security-note {
@@ -1042,12 +1054,14 @@
   height: 8px;
   border-radius: 50%;
   background: #d9eba7;
-  box-shadow: 0 0 0 4px rgba(217,235,167,.13);
+  box-shadow: 0 0 0 4px rgba(217, 235, 167, 0.13);
 }
 
 .activity-card h3 {
   margin: 12px 0 14px;
-  font: 500 24px/1.1 Georgia,serif;
+  font:
+    500 24px/1.1 Georgia,
+    serif;
 }
 
 .activity-message {
@@ -1056,7 +1070,7 @@
   gap: 9px;
   padding: 12px;
   border-radius: 9px;
-  background: rgba(255,255,255,.075);
+  background: rgba(255, 255, 255, 0.075);
 }
 
 .activity-message__dot {
@@ -1089,7 +1103,7 @@
 }
 
 .activity-card__transaction {
-  border-top: 1px solid rgba(255,255,255,.13);
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
   margin-top: 17px;
   padding-top: 13px;
   display: flex;
@@ -1122,7 +1136,7 @@
   color: #9ca9a0;
 }
 
-.footer>span:last-child {
+.footer > span:last-child {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -1138,7 +1152,7 @@
 
 @media (max-width: 1260px) {
   .app-shell {
-    grid-template-columns: 212px minmax(0,1fr);
+    grid-template-columns: 212px minmax(0, 1fr);
   }
   .sidebar {
     padding-left: 14px;
@@ -1148,7 +1162,7 @@
     padding: 0 27px;
   }
   .content-layout {
-    grid-template-columns: minmax(0,1.25fr) minmax(265px,1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(265px, 1fr);
     gap: 15px;
   }
   .workflow-panel {
@@ -1161,25 +1175,22 @@
 
 @media (max-width: 1030px) {
   .content-layout {
-    grid-template-columns: minmax(0,1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
   .content-layout__secondary {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-  }
-  .section-intro {
-    grid-column: 1 / -1;
-    margin-top: 12px;
   }
   .wallet-card {
     margin-bottom: 0;
   }
-  .security-note,.activity-card {
+  .security-note,
+  .activity-card {
     grid-column: 1 / -1;
   }
   .hero {
-    grid-template-columns: 1.15fr .85fr;
+    grid-template-columns: 1.15fr 0.85fr;
   }
   .hero h1 {
     font-size: 49px;
@@ -1203,7 +1214,8 @@
     padding: 0;
     font-size: 21px;
   }
-  .sidebar__group-label,.sidebar__bottom {
+  .sidebar__group-label,
+  .sidebar__bottom {
     display: none;
   }
   .sidebar__nav {
@@ -1238,7 +1250,7 @@
     padding: 28px 25px 28px;
   }
   .hero h1 {
-    font-size: clamp(43px,9vw,60px);
+    font-size: clamp(43px, 9vw, 60px);
   }
   .hero__graphic {
     display: none;
@@ -1256,7 +1268,7 @@
     font-size: 10px;
   }
   .metric__heading span {
-    letter-spacing: .55px;
+    letter-spacing: 0.55px;
     font-size: 9px;
   }
   .metric__heading svg {
@@ -1327,7 +1339,8 @@
   .content-layout__secondary {
     grid-template-columns: 1fr;
   }
-  .section-intro,.security-note,.activity-card {
+  .security-note,
+  .activity-card {
     grid-column: 1;
   }
   .footer {
@@ -1340,10 +1353,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after {
-    scroll-behavior: auto!important;
-    transition-duration: .01ms!important;
-    animation-duration: .01ms!important;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
@@ -1364,8 +1379,12 @@ button.brand {
   font-family: inherit;
   cursor: pointer;
 }
-.sidebar__nav button.nav-link:hover { background: #263b35; }
-.sidebar__nav button.nav-link--active { background: #31443e; }
+.sidebar__nav button.nav-link:hover {
+  background: #263b35;
+}
+.sidebar__nav button.nav-link--active {
+  background: #31443e;
+}
 .sidebar__role-info {
   margin: 23px 5px 20px;
   display: flex;
@@ -1375,8 +1394,13 @@ button.brand {
   font-size: 11px;
   line-height: 1.6;
 }
-.sidebar__role-info p { margin: 0; }
-.sidebar__role-info svg { flex: none; color: #cde5ab; }
+.sidebar__role-info p {
+  margin: 0;
+}
+.sidebar__role-info svg {
+  flex: none;
+  color: #cde5ab;
+}
 button.hero__link {
   padding-left: 0;
   padding-right: 0;
@@ -1387,26 +1411,63 @@ button.hero__link {
   cursor: pointer;
   font-family: inherit;
 }
-.metric strong.metric__role { font-size: clamp(25px, 2.4vw, 34px); }
-.metric strong.metric__balance { font-size: clamp(23px, 2.1vw, 31px); }
-.content-layout__primary { display: flex; flex-direction: column; gap: 20px; }
-.workflow-section--first .form-grid { margin-top: 0; }
-.job-list-panel { padding: 28px; }
-.job-list { display: flex; flex-direction: column; gap: 13px; margin-top: 24px; }
+.metric strong.metric__role {
+  font-size: clamp(25px, 2.4vw, 34px);
+}
+.metric strong.metric__balance {
+  font-size: clamp(23px, 2.1vw, 31px);
+}
+.content-layout__primary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.workflow-section--first .form-grid {
+  margin-top: 0;
+}
+.job-list-panel {
+  padding: 28px;
+}
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 24px;
+}
 .job-card {
   padding: 18px 19px;
   border: 1px solid #e5ebe3;
   border-radius: 13px;
   background: #fbfcf9;
 }
-.job-card__top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-.job-card__id { font-size: 10px; color: #899a8c; font-weight: 800; letter-spacing: 1.3px; }
-.job-card__status {
-  font-size: 10px; font-weight: 750; padding: 6px 9px; border-radius: 99px;
-  background: #e8eddf; color: #627669;
+.job-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
 }
-.job-card__status--open { background: #e1efd9; color: #406d4c; }
-.job-card__status--paid { background: #e1edea; color: #3b6b68; }
+.job-card__id {
+  font-size: 10px;
+  color: #899a8c;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+.job-card__status {
+  font-size: 10px;
+  font-weight: 750;
+  padding: 6px 9px;
+  border-radius: 99px;
+  background: #e8eddf;
+  color: #627669;
+}
+.job-card__status--open {
+  background: #e1efd9;
+  color: #406d4c;
+}
+.job-card__status--paid {
+  background: #e1edea;
+  color: #3b6b68;
+}
 .job-card h3 {
   margin: 14px 0 12px;
   color: #26382d;
@@ -1414,41 +1475,154 @@ button.hero__link {
   line-height: 1.4;
   word-break: break-word;
 }
-.job-card__meta { display: flex; gap: 10px 18px; flex-wrap: wrap; font-size: 11px; color: #87968a; }
-.job-card__meta b { color: #496b50; }
-.job-card__meta code { color: #60786a; }
-.job-card > .button { margin-top: 16px; }
-.empty-state { padding: 28px; text-align: center; border: 1px dashed #d9e4d6; border-radius: 12px; }
-.empty-state__symbol { font-size: 30px; color: #6b936d; }
-.empty-state h3 { margin: 12px 0 4px; color: #34493a; font: 500 23px Georgia, 'Times New Roman', serif; }
-.empty-state p { margin: 0; font-size: 12px; color: #849486; line-height: 1.7; }
-.list-disclaimer { margin: 0 2px; font-size: 11px; line-height: 1.7; color: #9aa89b; }
-.shared-wallet { margin-bottom: 13px; }
-.shared-wallet .wallet-card__avatar { background: #d9ecc8; color: #3b6344; }
-.wallet-intro { color: #87978a; font-size: 12px; line-height: 1.7; margin: 11px 0 17px; }
-.wallet-mode { color: #87988a; font-size: 11px; margin: 14px 0 3px; }
-.demo-wallet { border-top: 1px solid #edf0ea; margin-top: 19px; padding-top: 15px; }
-.demo-wallet summary { color: #517458; font-size: 11px; font-weight: 750; cursor: pointer; }
-.demo-wallet .field-label { margin-top: 15px; }
-.demo-wallet input { height: 43px; width: 100%; background: #fafbf8; border: 1px solid #e3e9e0; border-radius: 9px; padding: 0 12px; color: #26372d; font-size: 12px; }
-.demo-wallet button { margin-top: 11px; }
+.job-card__meta {
+  display: flex;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #87968a;
+}
+.job-card__meta b {
+  color: #496b50;
+}
+.job-card__meta code {
+  color: #60786a;
+}
+.job-card > .button {
+  margin-top: 16px;
+}
+.empty-state {
+  padding: 28px;
+  text-align: center;
+  border: 1px dashed #d9e4d6;
+  border-radius: 12px;
+}
+.empty-state__symbol {
+  font-size: 30px;
+  color: #6b936d;
+}
+.empty-state h3 {
+  margin: 12px 0 4px;
+  color: #34493a;
+  font:
+    500 23px Georgia,
+    "Times New Roman",
+    serif;
+}
+.empty-state p {
+  margin: 0;
+  font-size: 12px;
+  color: #849486;
+  line-height: 1.7;
+}
+.list-disclaimer {
+  margin: 0 2px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #9aa89b;
+}
+.shared-wallet {
+  margin-bottom: 13px;
+}
+.shared-wallet .wallet-card__avatar {
+  background: #d9ecc8;
+  color: #3b6344;
+}
+.shared-wallet .wallet-card__identity {
+  margin: 6px 0;
+}
+.shared-wallet .wallet-card__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+/* Keep the wallet heading, connection state, and balance visually close. */
+.shared-wallet .wallet-card__top {
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.shared-wallet .wallet-card__title {
+  margin: 0;
+}
+
+.shared-wallet .wallet-card__state {
+  align-self: flex-start;
+  margin-top: 7px;
+}
+
+.shared-wallet .wallet-card__balance {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.shared-wallet .wallet-card__balance strong {
+  margin-top: 3px;
+}
+.wallet-intro {
+  color: #87978a;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 11px 0 17px;
+}
+.wallet-mode {
+  color: #87988a;
+  font-size: 11px;
+  margin: 14px 0 3px;
+}
+.demo-wallet {
+  border-top: 1px solid #edf0ea;
+  margin-top: 19px;
+  padding-top: 15px;
+}
+.demo-wallet summary {
+  color: #517458;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.demo-wallet .field-label {
+  margin-top: 15px;
+}
+.demo-wallet input {
+  height: 43px;
+  width: 100%;
+  background: #fafbf8;
+  border: 1px solid #e3e9e0;
+  border-radius: 9px;
+  padding: 0 12px;
+  color: #26372d;
+  font-size: 12px;
+}
+.demo-wallet button {
+  margin-top: 11px;
+}
 @media (max-width: 650px) {
-  .job-list-panel, .workflow-panel { padding: 19px; }
-  .job-card { padding: 15px; }
-  .sidebar__role-info { display: none; }
+  .job-list-panel,
+  .workflow-panel {
+    padding: 19px;
+  }
+  .job-card {
+    padding: 15px;
+  }
+  .sidebar__role-info {
+    display: none;
+  }
 }
 
 /* Worklane v1.2 — MetaMask-first, one identity for both roles */
 .welcome {
   display: grid;
-  grid-template-columns: minmax(0, 1.13fr) minmax(300px, .87fr);
+  grid-template-columns: minmax(0, 1.13fr) minmax(300px, 0.87fr);
   overflow: hidden;
   min-height: min(650px, calc(100vh - 185px));
   border-radius: 22px;
   background: #fff;
   border: 1px solid #e5eae0;
   margin-top: 24px;
-  box-shadow: 0 18px 65px rgba(31, 54, 42, .055);
+  box-shadow: 0 18px 65px rgba(31, 54, 42, 0.055);
 }
 .welcome__content {
   display: flex;
@@ -1458,7 +1632,7 @@ button.hero__link {
   padding: clamp(28px, 5vw, 78px);
 }
 .welcome h1 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(39px, 5vw, 70px);
   letter-spacing: -2.2px;
   font-weight: 500;
@@ -1466,7 +1640,10 @@ button.hero__link {
   line-height: 1.08;
   margin: 26px 0 19px;
 }
-.welcome h1 em { font-weight: 400; color: #6d9778; }
+.welcome h1 em {
+  font-weight: 400;
+  color: #6d9778;
+}
 .welcome__content > p:not(.welcome__hint) {
   font-size: 14px;
   line-height: 1.8;
@@ -1474,12 +1651,38 @@ button.hero__link {
   color: #748578;
   margin: 0 0 25px;
 }
-.welcome__connect { display: inline-flex; align-items: center; gap: 12px; }
-.welcome__connect svg:last-child { margin-left: 5px; }
-.welcome__hint { color: #8da092; font-size: 11px; max-width: 425px; line-height: 1.75; margin: 16px 0 0; }
-.welcome__feedback { max-width: 460px; width: 100%; margin-top: 22px; }
-.welcome__help { margin-top: 22px; color: #567d5d; font-size: 12px; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; }
-.welcome__help:hover { color: #283d2f; }
+.welcome__connect {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.welcome__connect svg:last-child {
+  margin-left: 5px;
+}
+.welcome__hint {
+  color: #8da092;
+  font-size: 11px;
+  max-width: 425px;
+  line-height: 1.75;
+  margin: 16px 0 0;
+}
+.welcome__feedback {
+  max-width: 460px;
+  width: 100%;
+  margin-top: 22px;
+}
+.welcome__help {
+  margin-top: 22px;
+  color: #567d5d;
+  font-size: 12px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+.welcome__help:hover {
+  color: #283d2f;
+}
 .welcome__visual {
   background: #d8e9b8;
   color: #23382b;
@@ -1490,33 +1693,74 @@ button.hero__link {
   overflow: hidden;
   justify-content: space-between;
 }
-.welcome__visual::before, .welcome__visual::after {
+.welcome__visual::before,
+.welcome__visual::after {
   content: "";
   position: absolute;
   width: 450px;
   height: 450px;
   border-radius: 50%;
-  border: 1px solid rgba(54, 87, 56, .15);
-  left: 50%; top: 50%;
+  border: 1px solid rgba(54, 87, 56, 0.15);
+  left: 50%;
+  top: 50%;
   transform: translate(-50%, -50%);
 }
-.welcome__visual::after { width: 310px; height: 310px; }
-.welcome__visual-header, .welcome__visual-roles { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; position: relative; z-index: 1; }
-.welcome__visual-center { position: relative; z-index: 1; text-align: center; padding: 55px 0; }
-.welcome__visual-emblem { font-size: 95px; color: #e4714f; display: block; line-height: 1; margin-bottom: 19px; }
-.welcome__visual-center div { font-size: clamp(26px, 3vw, 45px); letter-spacing: -1px; line-height: 1.14; font-family: Georgia, 'Times New Roman', serif; }
-.welcome__visual-center em { color: #637d5a; }
+.welcome__visual::after {
+  width: 310px;
+  height: 310px;
+}
+.welcome__visual-center {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 55px 0;
+}
+.welcome__visual-emblem {
+  font-size: 95px;
+  color: #e4714f;
+  display: block;
+  line-height: 1;
+  margin-bottom: 19px;
+}
+.welcome__visual-center div {
+  font-size: clamp(26px, 3vw, 45px);
+  letter-spacing: -1px;
+  line-height: 1.14;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.welcome__visual-center em {
+  color: #637d5a;
+}
 @media (max-width: 1050px) {
-  .welcome { grid-template-columns: 1fr; }
-  .welcome__visual { min-height: 240px; }
-  .welcome__visual-center { padding: 12px 0; }
-  .welcome__visual-emblem { font-size: 56px; margin-bottom: 10px; }
+  .welcome {
+    grid-template-columns: 1fr;
+  }
+  .welcome__visual {
+    min-height: 240px;
+  }
+  .welcome__visual-center {
+    padding: 12px 0;
+  }
+  .welcome__visual-emblem {
+    font-size: 56px;
+    margin-bottom: 10px;
+  }
 }
 @media (max-width: 650px) {
-  .welcome { margin-top: 16px; border-radius: 16px; }
-  .welcome__content { padding: 28px 22px; }
-  .welcome h1 { letter-spacing: -1.25px; }
-  .welcome__visual { padding: 22px; min-height: 195px; }
+  .welcome {
+    margin-top: 16px;
+    border-radius: 16px;
+  }
+  .welcome__content {
+    padding: 28px 22px;
+  }
+  .welcome h1 {
+    letter-spacing: -1.25px;
+  }
+  .welcome__visual {
+    padding: 22px;
+    min-height: 195px;
+  }
 }
 
 .topbar__wallet {
@@ -1532,11 +1776,13 @@ button.hero__link {
   font-weight: 800;
 }
 @media (max-width: 650px) {
-  .topbar__wallet { font-size: 10px; padding: 8px 9px; }
+  .topbar__wallet {
+    font-size: 10px;
+    padding: 8px 9px;
+  }
 }
 
 /* Worklane: full public wallet address */
-
 .topbar__wallet {
   min-width: 0;
   max-width: 100%;
@@ -1617,9 +1863,7 @@ button.hero__link {
   color: #9b4339;
 }
 
-
 /* Worklane: green refresh button */
-
 .topbar__actions {
   margin-left: auto;
   justify-content: flex-end;
@@ -1643,10 +1887,7 @@ button.hero__link {
   cursor: not-allowed;
 }
 
-
 /* Worklane: sticky footer layout */
-
-/* Main workspace fills the available viewport height. */
 .workspace {
   display: flex;
   flex-direction: column;
@@ -1654,12 +1895,10 @@ button.hero__link {
   min-height: 100dvh;
 }
 
-/* Free space appears above the footer on short pages. */
 .workspace > .footer {
   margin-top: auto;
 }
 
-/* On mobile, account for the sidebar above the workspace. */
 @media (max-width: 720px) {
   .app-shell {
     display: flex;
@@ -1674,9 +1913,7 @@ button.hero__link {
   }
 }
 
-
 /* Worklane: full client address in open jobs */
-
 .job-card__meta > span {
   min-width: 0;
 }
@@ -1687,16 +1924,12 @@ button.hero__link {
   white-space: normal;
 }
 
-
 /* Worklane: spacing below workspace header */
 .workspace > .content-layout {
   margin-top: 28px;
 }
 
-
 /* Worklane: footer spacing and scrollable open jobs */
-
-/* Keep a comfortable gap before the footer on long pages. */
 .workspace > .content-layout,
 .workspace > .welcome {
   margin-bottom: 36px;
@@ -1704,6 +1937,7 @@ button.hero__link {
 
 /* Scroll only inside the Explore open jobs list. */
 section[aria-labelledby="open-jobs-title"] > .job-list {
+  margin-top: 14px;
   max-height: min(50vh, 400px);
   overflow-y: auto;
   overflow-x: hidden;
@@ -1714,7 +1948,6 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
   scrollbar-color: #a5baa9 #f1f5ee;
 }
 
-/* Slightly smaller scroll area on mobile. */
 @media (max-width: 720px) {
   section[aria-labelledby="open-jobs-title"] > .job-list {
     max-height: min(60vh, 520px);
@@ -1722,12 +1955,8 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
   }
 }
 
-
 /* Worklane: compact desktop dashboard */
-
 @media (min-width: 1200px) {
-
-  /* Main dashboard: two columns, with role-specific proportions. */
   .content-layout {
     display: grid;
     grid-template-rows: auto auto auto;
@@ -1736,29 +1965,23 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     align-items: start;
   }
 
-  /* Client: 42% form / 58% wallet and projects. */
   .content-layout:has(
-    > .content-layout__primary
-    > section[aria-labelledby="create-title"]
+    > .content-layout__primary > section[aria-labelledby="create-title"]
   ) {
     grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
   }
 
-  /* Freelancer: 58% open jobs / 42% wallet and assignments. */
   .content-layout:has(
-    > .content-layout__primary
-    > section[aria-labelledby="open-jobs-title"]
+    > .content-layout__primary > section[aria-labelledby="open-jobs-title"]
   ) {
     grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
   }
 
-  /* Keep the React structure, but arrange cards directly on the grid. */
   .content-layout__primary,
   .content-layout__secondary {
     display: contents;
   }
 
-  /* Left column: create form or open jobs. */
   .content-layout__primary > section[aria-labelledby="create-title"],
   .content-layout__primary > section[aria-labelledby="open-jobs-title"] {
     grid-column: 1;
@@ -1768,32 +1991,21 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     padding: 22px;
   }
 
-  /* Right column: wallet heading. */
-  .content-layout__secondary > .section-intro {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0;
-    min-width: 0;
-    align-self: end;
-  }
-
-  /* Right column: wallet card. */
   .content-layout__secondary > .shared-wallet {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 1;
     min-width: 0;
     margin: 0;
     padding: 16px 19px;
     align-self: start;
   }
 
-  /* The decorative identity block is redundant in compact mode. */
   .content-layout__secondary > .shared-wallet .wallet-card__identity {
     display: none;
   }
 
   .content-layout__secondary > .shared-wallet .wallet-card__top {
-    margin-bottom: 9px;
+    margin-bottom: 4px;
   }
 
   .content-layout__secondary > .shared-wallet .wallet-card__balance {
@@ -1815,11 +2027,10 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     margin-top: 8px;
   }
 
-  .content-layout__secondary > .shared-wallet .text-button {
+  .content-layout__secondary > .shared-wallet .button--logout {
     margin-top: 9px;
   }
 
-  /* Right column: posted projects or freelancer assignments. */
   .content-layout__primary > section[aria-labelledby="my-client-projects"],
   .content-layout__primary > section[aria-labelledby="my-freelance-projects"] {
     grid-column: 2;
@@ -1829,13 +2040,12 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     align-self: start;
   }
 
-  /* Independent scrolling for the right-side project lists. */
   .content-layout__primary
-  > section[aria-labelledby="my-client-projects"]
-  > .job-list,
+    > section[aria-labelledby="my-client-projects"]
+    > .job-list,
   .content-layout__primary
-  > section[aria-labelledby="my-freelance-projects"]
-  > .job-list {
+    > section[aria-labelledby="my-freelance-projects"]
+    > .job-list {
     max-height: min(20vh, 160px);
     overflow-y: auto;
     overflow-x: hidden;
@@ -1846,22 +2056,173 @@ section[aria-labelledby="open-jobs-title"] > .job-list {
     margin-top: 14px;
   }
 
-  /* No unnecessary scrollbar when the list is empty. */
   .content-layout__primary
-  > section[aria-labelledby="my-client-projects"]
-  > .job-list:has(.empty-state),
+    > section[aria-labelledby="my-client-projects"]
+    > .job-list:has(.empty-state),
   .content-layout__primary
-  > section[aria-labelledby="my-freelance-projects"]
-  > .job-list:has(.empty-state) {
+    > section[aria-labelledby="my-freelance-projects"]
+    > .job-list:has(.empty-state) {
     max-height: none;
     overflow: visible;
   }
 
-  /* Keep the open-jobs list compact and independently scrollable. */
   .content-layout__primary
-  > section[aria-labelledby="open-jobs-title"]
-  > .job-list {
+    > section[aria-labelledby="open-jobs-title"]
+    > .job-list {
     max-height: min(38vh, 320px);
   }
+}
 
+/* Worklane: balanced dashboard columns with naturally growing project lists.
+   The primary column contains the create form or open jobs. The secondary
+   column contains the wallet followed by the user's own projects. */
+.content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-items: start;
+  gap: 20px;
+}
+
+.content-layout:has(
+  > .dashboard-column--primary > section[aria-labelledby="open-jobs-title"]
+) {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+}
+
+.dashboard-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  align-self: start;
+}
+
+.dashboard-column > section {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.dashboard-column--secondary > .shared-wallet {
+  margin-bottom: 0;
+}
+
+/* Project lists use normal page flow instead of nested scroll areas. */
+.dashboard-column .job-list {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+  overscroll-behavior: auto;
+}
+
+section[aria-labelledby="open-jobs-title"] > .job-list {
+  max-height: none;
+  overflow: visible;
+  overflow-y: visible;
+  overflow-x: visible;
+  padding-right: 0;
+  scrollbar-width: auto;
+  overscroll-behavior: auto;
+  margin-top: 14px;
+}
+
+@media (max-width: 1030px) {
+  .content-layout,
+  .content-layout:has(
+    > .dashboard-column--primary > section[aria-labelledby="open-jobs-title"]
+  ) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dashboard-column {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .content-layout {
+    gap: 14px;
+  }
+
+  .dashboard-column {
+    gap: 14px;
+  }
+
+  .dashboard-column .job-list {
+    padding-right: 0;
+  }
+}
+
+/* Worklane UI polish: clean wallet and compact project headings. */
+.shared-wallet .wallet-card__identity {
+  display: none;
+}
+
+.job-card__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.job-card__heading h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #26382d;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.job-card__heading .job-card__status {
+  flex: none;
+  margin-top: 1px;
+}
+
+.job-card > .button--logout {
+  margin-top: 16px;
+}
+
+@media (max-width: 510px) {
+  .job-card__heading {
+    gap: 8px;
+  }
+
+  .job-card__heading h3 {
+    font-size: 14px;
+  }
+
+  .job-card__heading .job-card__status {
+    font-size: 9px;
+    padding: 5px 7px;
+  }
+}
+
+/* Worklane: encourage freelancers to take on open projects. */
+.button--take-project {
+  color: #315d3b;
+  background: #e6f1dc;
+  border-color: #c9dfbd;
+}
+
+.button--take-project:not(:disabled):hover {
+  color: #294f32;
+  background: #d7eacb;
+  border-color: #aecda3;
+}
+
+.button--take-project:focus-visible {
+  outline: 3px solid rgba(75, 132, 79, 0.22);
+  outline-offset: 2px;
+}
+
+/* Keep long public wallet addresses readable inside project cards. */
+.job-card__freelancer-address {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  white-space: normal;
 }

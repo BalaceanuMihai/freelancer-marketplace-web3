@@ -1194,6 +1194,7 @@ export default function App() {
                           <h2 id="create-title">
                             Start a project.
                           </h2>
+                          <p>Describe the work and set your budget.</p>
                         </div>
                       </div>
 
@@ -1284,27 +1285,20 @@ export default function App() {
                     >
                       <div className="panel__header">
                         <div>
-                          <span className="eyebrow eyebrow--muted">
-                            YOUR CLIENT PROJECTS
-                          </span>
                           <h2 id="my-client-projects">
-                            Projects you've posted.
+                            Your client projects
                           </h2>
                           <p>
-                            Only projects created
-                            by your connected wallet.
+                            Projects you've posted.
                           </p>
                         </div>
-                        <span className="panel__index">
-                          {myClientJobs.length} FOUND
-                        </span>
                       </div>
 
                       <div className="job-list">
                         {myClientJobs.length === 0 ? (
                           <EmptyState
                             title="Nothing posted yet"
-                            detail="Create your first project above."
+                            detail="Create your first project."
                           />
                         ) : (
                           myClientJobs.map((job) => {
@@ -1420,27 +1414,20 @@ export default function App() {
                     >
                       <div className="panel__header">
                         <div>
-                          <span className="eyebrow eyebrow--muted">
-                            YOUR FREELANCE WORK
-                          </span>
                           <h2 id="my-freelance-projects">
-                            Your assignments.
+                            Your freelancer work
                           </h2>
                           <p>
-                            Jobs assigned to
-                            the current wallet.
+                            Projects you've taken on.
                           </p>
                         </div>
-                        <span className="panel__index">
-                          {myFreelancerJobs.length} FOUND
-                        </span>
                       </div>
 
                       <div className="job-list">
                         {myFreelancerJobs.length === 0 ? (
                           <EmptyState
                             title="No assignments yet"
-                            detail="Apply to an open job to get started."
+                            detail="Take on an open job to get started."
                           />
                         ) : (
                           myFreelancerJobs.map(
@@ -1485,26 +1472,14 @@ export default function App() {
               </div>
 
               <div className="content-layout__secondary">
-                <div className="section-intro">
-                  <div>
-                    <span className="eyebrow eyebrow--muted">
-                      SHARED IDENTITY
-                    </span>
-                    <h2>Your wallet</h2>
-                  </div>
-                  <span>
-                    ONE ADDRESS / BOTH ROLES
-                  </span>
-                </div>
-
                 <section
                   className="wallet-card shared-wallet"
                   aria-label="Shared wallet"
                 >
                   <div className="wallet-card__top">
-                    <span className="wallet-card__number">
-                      YOUR ONCHAIN IDENTITY
-                    </span>
+                    <h2 className="wallet-card__title">
+                      Wallet
+                    </h2>
                     <span className="wallet-card__state is-connected">
                       <span className="state-dot" />
                       Connected
@@ -1547,10 +1522,11 @@ export default function App() {
                   </div>
 
                   <button
-                    className="text-button"
+                    className="button button--logout"
                     type="button"
                     onClick={disconnectWallet}
                     disabled={busy}
+                    aria-label="Disconnect from Worklane"
                   >
                     <Icon
                       name="logout"

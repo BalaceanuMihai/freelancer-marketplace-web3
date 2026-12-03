@@ -17,8 +17,6 @@ The connected wallet address and its available balance are displayed in the wall
 
 ![Worklane welcome screen](./screenshots/welcome-screen.png)
 
-_Suggested screenshot: the initial Worklane welcome screen before connecting MetaMask._
-
 ### 📝 Create and Fund Projects
 
 A client creates a project by entering a description and an ETH budget. The transaction is sent to the `FreelancerMarketplace` smart contract. The contract calculates the platform fee and deposits the remaining amount into escrow for that project.
@@ -27,15 +25,11 @@ The current contract configuration charges a **2% platform fee**. The fee is tra
 
 ![Worklane client workspace](./screenshots/client-workspace.png)
 
-_Suggested screenshot: the connected Client workspace showing the project form, wallet panel, and at least one posted project._
-
 ### 🔎 Explore and Take on Projects
 
 Freelancers can browse open projects created by other wallets. Taking on a project assigns it to the freelancer on-chain. The contract prevents the client from taking on their own project and prevents a second freelancer from claiming an already assigned project.
 
 ![Worklane freelancer workspace](./screenshots/freelancer-workspace.png)
-
-_Suggested screenshot: the Freelancer workspace with at least one open project visible in the Explore open jobs list._
 
 ### 🔐 Escrow-Based Payments
 
@@ -54,8 +48,6 @@ A client can cancel a project only while it is still unassigned. In that case, t
 The interface displays project states such as **Open**, **In progress**, **Awaiting payment**, **Paid**, and **Cancelled**.
 
 ![Worklane project lifecycle](./screenshots/project-lifecycle.png)
-
-_Suggested screenshot: a project card showing a meaningful lifecycle state, such as In progress or Awaiting payment. A screenshot with more than one project can show multiple states at once._
 
 ### 🦊 MetaMask Integration
 
@@ -252,23 +244,3 @@ The frontend can request the network switch when connecting, but the local Hardh
 ### Alternative: cancel an unassigned project
 
 As the client, create and fund another project. Before any freelancer takes it on, select **Cancel & refund**. The net amount held in escrow is returned to the client. The platform fee charged when the project was created is not refunded.
-
-## 📸 Adding Screenshots
-
-The README references four application screenshots stored in a `screenshots/` folder at the repository root. Create that folder and save your captures using these exact filenames:
-
-```text
-freelancer-marketplace-web3/
-└── screenshots/
-    ├── welcome-screen.png
-    ├── client-workspace.png
-    ├── freelancer-workspace.png
-    └── project-lifecycle.png
-```
-
-Recommended captures:
-
-1. **`welcome-screen.png`** — the initial welcome page with the Worklane branding and the Connect MetaMask button. Place this screenshot in the _Two Workspaces, One Wallet_ section, immediately after its introductory paragraph.
-2. **`client-workspace.png`** — the connected Client workspace. Try to show the project creation form, Wallet panel, and at least one project in the client's project list. Place it in _Create and Fund Projects_.
-3. **`freelancer-workspace.png`** — the Freelancer workspace with at least one project visible in Explore open jobs. Place it in _Explore and Take on Projects_.
-4. **`project-lifecycle.png`** — a project card showing a useful state such as In progress, Awaiting payment, or Paid. Place it in _Escrow-Based Payments_.
